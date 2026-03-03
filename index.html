@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Demo Casino</title>
+<style>
+body{
+background:#0d0d0d;
+color:#00ff88;
+font-family:Arial;
+text-align:center;
+}
+h1{margin-top:20px;}
+.container{margin-top:30px;}
+button{
+padding:10px 20px;
+margin:10px;
+font-size:16px;
+background:#00ff88;
+border:none;
+cursor:pointer;
+}
+.game{
+margin-top:20px;
+padding:20px;
+border:1px solid #00ff88;
+display:inline-block;
+}
+.slot{
+font-size:40px;
+margin:20px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎰 DEMO CASINO</h1>
+<h2>Balance: <span id="balance">100</span> coins</h2>
+
+<div class="container">
+
+<div class="game">
+<h3>Slot Machine (10 coins)</h3>
+<div class="slot" id="slot">🍒 🍒 🍒</div>
+<button onclick="spin()">SPIN</button>
+</div>
+
+<div class="game">
+<h3>Wheel (5 coins)</h3>
+<div id="wheelResult">Press Spin</div>
+<button onclick="wheel()">SPIN WHEEL</button>
+</div>
+
+</div>
+
+<script>
+let balance = localStorage.getItem("balance") 
+? parseInt(localStorage.getItem("balance")) 
+: 100;
+
+updateBalance();
+
+function updateBalance(){
+document.getElementById("balance").innerText = balance;
+localStorage.setItem("balance", balance);
+}
+
+function spin(){
+if(balance < 10){
+alert("Not enough coins!");
+return;
+}
+balance -= 10;
+
+let symbols=["🍒","🍋","⭐","7️⃣"];
+let s1=symbols[Math.floor(Math.random()*4)];
+let s2=symbols[Math.floor(Math.random()*4)];
+let s3=symbols[Math.floor(Math.random()*4)];
+
+document.getElementById("slot").innerText=s1+" "+s2+" "+s3;
+
+if(s1===s2 && s2===s3){
+balance+=50;
+alert("🎉 JACKPOT +50!");
+}
+
+updateBalance();
+}
+
+function wheel(){
+if(balance < 5){
+alert("Not enough coins!");
+return;
+}
+balance -= 5;
+
+let rewards=[0,5,10,20,50];
+let win=rewards[Math.floor(Math.random()*5)];
+
+document.getElementById("wheelResult").innerText="Won: "+win+" coins";
+
+balance+=win;
+updateBalance();
+}
+</script>
+
+</body>
+</html>
